@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+
+  /* Custom Colors from Stitch Project */
+  --color-primary: #13ec13;
+  --color-primary-dark: #0fb80f;
+  --color-background-light: #f6f8f6;
+  --color-background-dark: #102210;
+  --color-cream-light: #fdfdfb;
+  --color-cream-accent: #f2f0ea;
+  --color-neutral-dark: #1a1c1a;
+  --color-neutral-gray: #6b7280;
+
+  /* Dashboard Neutrals */
+  --color-neutral-50: #f4fcf4;
+  --color-neutral-100: #e3fbe3;
+  --color-neutral-200: #c2f5c2;
+  --color-neutral-300: #90e890;
+  --color-neutral-400: #56d356;
+  --color-neutral-500: #2db62d;
+  --color-neutral-600: #1e901e;
+  --color-neutral-700: #197219;
+  --color-neutral-800: #175b17;
+  --color-neutral-900: #134b13;
+
+  /* About Page Colors */
+  --color-neutral-soft: #f0f4f0;
+  --color-accent-gold: #c5a47e;
+
+  --font-display: var(--font-inter);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Custom Utilities from Product Page HTML */
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-primary hover:bg-primary-dark text-black font-semibold transition-colors duration-200;
+  }
+}

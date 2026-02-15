@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ABUJAWAD - Admin Management Panel</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+            extend: {
+                colors: {
+                "primary": "#13ec13",
+                "background-light": "#f6f8f6",
+                "background-dark": "#102210",
+                "neutral-light": "#eef2ee", // Derived from primary hue
+                "neutral-dark": "#1a2e1a",  // Derived from primary hue
+                },
+                fontFamily: {
+                "display": ["Inter", "sans-serif"]
+                },
+                borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+            },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar for webkit */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8; 
+        }
+        
+        /* Subtle chart grid lines */
+        .chart-grid-line {
+            stroke: #e2e8f0;
+            stroke-dasharray: 4, 4;
+        }
+        .dark .chart-grid-line {
+            stroke: #334155;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-800 dark:text-slate-100 font-display antialiased selection:bg-primary/30">
+<div class="min-h-screen flex flex-col md:flex-row">
+<!-- Sidebar -->
+<aside class="w-full md:w-64 bg-white dark:bg-[#1a2e1a] border-r border-slate-200 dark:border-slate-800 flex-shrink-0 flex flex-col h-screen sticky top-0">
+<!-- Logo Area -->
+<div class="p-6 flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-primary flex items-center justify-center text-white font-bold text-lg">A</div>
+<h1 class="text-xl font-bold tracking-tight text-slate-900 dark:text-white">ABUJAWAD</h1>
+</div>
+<!-- Navigation -->
+<nav class="flex-1 px-4 space-y-1 overflow-y-auto">
+<a class="flex items-center gap-3 px-3 py-2.5 bg-primary/10 text-primary rounded-lg font-medium transition-colors" href="#">
+<span class="material-icons text-[20px]">dashboard</span>
+                    Dashboard
+                </a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-primary/5 hover:text-slate-900 dark:hover:text-primary rounded-lg font-medium transition-colors" href="#">
+<span class="material-icons text-[20px]">inventory_2</span>
+                    Products
+                </a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-primary/5 hover:text-slate-900 dark:hover:text-primary rounded-lg font-medium transition-colors" href="#">
+<span class="material-icons text-[20px]">shopping_bag</span>
+                    Orders
+                    <span class="ml-auto bg-primary text-white text-xs font-bold px-2 py-0.5 rounded-full">12</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-primary/5 hover:text-slate-900 dark:hover:text-primary rounded-lg font-medium transition-colors" href="#">
+<span class="material-icons text-[20px]">people</span>
+                    Customers
+                </a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-primary/5 hover:text-slate-900 dark:hover:text-primary rounded-lg font-medium transition-colors" href="#">
+<span class="material-icons text-[20px]">bar_chart</span>
+                    Analytics
+                </a>
+<div class="pt-6 pb-2">
+<p class="px-3 text-xs font-semibold text-slate-400 uppercase tracking-wider">Management</p>
+</div>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-primary/5 hover:text-slate-900 dark:hover:text-primary rounded-lg font-medium transition-colors" href="#">
+<span class="material-icons text-[20px]">local_shipping</span>
+                    Logistics
+                </a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-primary/5 hover:text-slate-900 dark:hover:text-primary rounded-lg font-medium transition-colors" href="#">
+<span class="material-icons text-[20px]">settings</span>
+                    Settings
+                </a>
+</nav>
+<!-- User Profile -->
+<div class="p-4 border-t border-slate-200 dark:border-slate-800">
+<div class="flex items-center gap-3">
+<img class="w-10 h-10 rounded-full object-cover ring-2 ring-primary/20" data-alt="Admin user profile picture" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCDxyvyHIaQ43EklatLTa_tB7GXKXBe1-rSoIb7iZr_mkvQGu60tz-thFr_rNPSdFFBVCvENfjjz1wT-G6P5U0s2eASeIKo5IIXlkPKC9Vb5b7LWRB34neV3XpJVeFjukmKCNTiUTvYpaJw_7uU1eYmUbnGoRvzTC_9yxoR0D00Gecd2p3CMl682Xn_Dj7LVyZyg52Z-5s-MvDPt2OUbw5tkKASzSDB2W_Xq0dTogpbcuqM6SNXd8kgncdhvCqzEh4LcULfT8WhyhU"/>
+<div class="flex-1 min-w-0">
+<p class="text-sm font-medium text-slate-900 dark:text-white truncate">Ahmed Al-Farsi</p>
+<p class="text-xs text-slate-500 dark:text-slate-400 truncate">Store Manager</p>
+</div>
+<button class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-300">
+<span class="material-icons">logout</span>
+</button>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 overflow-y-auto">
+<!-- Header -->
+<header class="bg-white/80 dark:bg-[#1a2e1a]/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 sticky top-0 z-20 px-6 py-4">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div>
+<h2 class="text-2xl font-bold text-slate-900 dark:text-white">Dashboard Overview</h2>
+<p class="text-sm text-slate-500 dark:text-slate-400">Welcome back, here's what's happening with your store today.</p>
+</div>
+<div class="flex items-center gap-3">
+<div class="relative hidden sm:block">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 material-icons text-[20px]">search</span>
+<input class="pl-10 pr-4 py-2 bg-slate-50 dark:bg-slate-800 border-none rounded-lg text-sm focus:ring-2 focus:ring-primary/50 w-64 placeholder-slate-400 text-slate-700 dark:text-slate-200" placeholder="Search..." type="text"/>
+</div>
+<button class="p-2 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg relative">
+<span class="material-icons">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full"></span>
+</button>
+<button class="bg-primary hover:bg-[#0fd60f] text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors shadow-lg shadow-primary/30 flex items-center gap-2">
+<span class="material-icons text-[18px]">add</span>
+                            New Product
+                        </button>
+</div>
+</div>
+</header>
+<div class="p-6 space-y-6">
+<!-- Stats Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Stat Card 1 -->
+<div class="bg-white dark:bg-[#1a2e1a] p-6 rounded-xl border border-slate-100 dark:border-slate-800 shadow-sm relative overflow-hidden group">
+<div class="absolute right-0 top-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity">
+<span class="material-icons text-6xl text-primary">payments</span>
+</div>
+<div class="relative z-10">
+<p class="text-sm font-medium text-slate-500 dark:text-slate-400">Total Revenue</p>
+<h3 class="text-2xl font-bold text-slate-900 dark:text-white mt-1">SAR 124,500</h3>
+<div class="flex items-center gap-1 mt-2 text-primary text-sm font-medium">
+<span class="material-icons text-[16px]">trending_up</span>
+<span>+12.5%</span>
+<span class="text-slate-400 dark:text-slate-500 font-normal ml-1">vs last month</span>
+</div>
+</div>
+</div>
+<!-- Stat Card 2 -->
+<div class="bg-white dark:bg-[#1a2e1a] p-6 rounded-xl border border-slate-100 dark:border-slate-800 shadow-sm relative overflow-hidden group">
+<div class="absolute right-0 top-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity">
+<span class="material-icons text-6xl text-blue-500">shopping_bag</span>
+</div>
+<div class="relative z-10">
+<p class="text-sm font-medium text-slate-500 dark:text-slate-400">Total Orders</p>
+<h3 class="text-2xl font-bold text-slate-900 dark:text-white mt-1">1,482</h3>
+<div class="flex items-center gap-1 mt-2 text-primary text-sm font-medium">
+<span class="material-icons text-[16px]">trending_up</span>
+<span>+8.2%</span>
+<span class="text-slate-400 dark:text-slate-500 font-normal ml-1">vs last month</span>
+</div>
+</div>
+</div>
+<!-- Stat Card 3 -->
+<div class="bg-white dark:bg-[#1a2e1a] p-6 rounded-xl border border-slate-100 dark:border-slate-800 shadow-sm relative overflow-hidden group">
+<div class="absolute right-0 top-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity">
+<span class="material-icons text-6xl text-orange-500">people</span>
+</div>
+<div class="relative z-10">
+<p class="text-sm font-medium text-slate-500 dark:text-slate-400">Active Customers</p>
+<h3 class="text-2xl font-bold text-slate-900 dark:text-white mt-1">892</h3>
+<div class="flex items-center gap-1 mt-2 text-red-500 text-sm font-medium">
+<span class="material-icons text-[16px]">trending_down</span>
+<span>-2.1%</span>
+<span class="text-slate-400 dark:text-slate-500 font-normal ml-1">vs last month</span>
+</div>
+</div>
+</div>
+<!-- Stat Card 4 -->
+<div class="bg-white dark:bg-[#1a2e1a] p-6 rounded-xl border border-slate-100 dark:border-slate-800 shadow-sm relative overflow-hidden group">
+<div class="absolute right-0 top-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity">
+<span class="material-icons text-6xl text-purple-500">inventory</span>
+</div>
+<div class="relative z-10">
+<p class="text-sm font-medium text-slate-500 dark:text-slate-400">Low Stock Items</p>
+<h3 class="text-2xl font-bold text-slate-900 dark:text-white mt-1">14</h3>
+<div class="flex items-center gap-1 mt-2 text-slate-500 dark:text-slate-400 text-sm font-medium">
+<span class="material-icons text-[16px] text-orange-400">warning</span>
+<span>Needs attention</span>
+</div>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<!-- Sales Chart -->
+<div class="lg:col-span-2 bg-white dark:bg-[#1a2e1a] p-6 rounded-xl border border-slate-100 dark:border-slate-800 shadow-sm">
+<div class="flex items-center justify-between mb-6">
+<h3 class="font-bold text-lg text-slate-900 dark:text-white">Revenue Overview</h3>
+<select class="text-sm border-slate-200 dark:border-slate-700 rounded-lg text-slate-600 dark:text-slate-300 bg-transparent py-1 pl-3 pr-8 focus:ring-primary focus:border-primary">
+<option>This Week</option>
+<option>This Month</option>
+<option>This Year</option>
+</select>
+</div>
+<!-- Mock Chart Representation -->
+<div class="relative h-64 w-full flex items-end justify-between gap-2 px-2">
+<!-- Background Grid -->
+<div class="absolute inset-0 flex flex-col justify-between pointer-events-none">
+<div class="w-full h-px bg-slate-100 dark:bg-slate-800"></div>
+<div class="w-full h-px bg-slate-100 dark:bg-slate-800"></div>
+<div class="w-full h-px bg-slate-100 dark:bg-slate-800"></div>
+<div class="w-full h-px bg-slate-100 dark:bg-slate-800"></div>
+<div class="w-full h-px bg-slate-100 dark:bg-slate-800"></div>
+</div>
+<!-- Bars -->
+<div class="w-full bg-primary/10 hover:bg-primary/20 transition-all rounded-t-sm h-[40%] relative group">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-slate-800 text-white text-xs py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition-opacity">4k</div>
+</div>
+<div class="w-full bg-primary/20 hover:bg-primary/30 transition-all rounded-t-sm h-[65%] relative group">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-slate-800 text-white text-xs py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition-opacity">6.5k</div>
+</div>
+<div class="w-full bg-primary/30 hover:bg-primary/40 transition-all rounded-t-sm h-[50%] relative group">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-slate-800 text-white text-xs py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition-opacity">5k</div>
+</div>
+<div class="w-full bg-primary/40 hover:bg-primary/50 transition-all rounded-t-sm h-[85%] relative group">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-slate-800 text-white text-xs py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition-opacity">8.5k</div>
+</div>
+<div class="w-full bg-primary hover:bg-primary/90 transition-all rounded-t-sm h-[70%] relative group shadow-[0_0_15px_rgba(19,236,19,0.3)]">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-slate-800 text-white text-xs py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition-opacity">7k</div>
+</div>
+<div class="w-full bg-primary/40 hover:bg-primary/50 transition-all rounded-t-sm h-[55%] relative group">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-slate-800 text-white text-xs py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition-opacity">5.5k</div>
+</div>
+<div class="w-full bg-primary/20 hover:bg-primary/30 transition-all rounded-t-sm h-[90%] relative group">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-slate-800 text-white text-xs py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition-opacity">9k</div>
+</div>
+</div>
+<div class="flex justify-between mt-2 text-xs text-slate-400 px-2">
+<span>Mon</span>
+<span>Tue</span>
+<span>Wed</span>
+<span>Thu</span>
+<span>Fri</span>
+<span>Sat</span>
+<span>Sun</span>
+</div>
+</div>
+<!-- Top Selling Products -->
+<div class="bg-white dark:bg-[#1a2e1a] p-6 rounded-xl border border-slate-100 dark:border-slate-800 shadow-sm">
+<h3 class="font-bold text-lg text-slate-900 dark:text-white mb-6">Top Herbal Products</h3>
+<div class="space-y-4">
+<!-- Product 1 -->
+<div class="flex items-center gap-4 group cursor-pointer">
+<div class="w-12 h-12 rounded-lg bg-neutral-light dark:bg-neutral-dark overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="Herbal oil bottle on clean background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCYI2905LA8ovb36wSuCDJxHgNSipNw7vj3-vP_d1LjB0UI9O91JjvkF8oJu27u8F84pC1-dQfH2QPNtqLq-bC9boSCC7WF6vgqiLsv9iYhV2dV0MT4oJ7WOFVew1LW4gqOwOy74xzOQALSQPVCaTzdAxiNg7Z3LixLaYRmD81uNmeKIUn3kMEI7UXvbDBcz2wCko9nbz06wQ_R1K1N_ii8JfM3EXf6LvMNucGPdAeUueBd_K_7nSQ-uXnbxdgQeAsbptR4U2g9q-E"/>
+</div>
+<div class="flex-1 min-w-0">
+<h4 class="text-sm font-semibold text-slate-900 dark:text-white truncate">Black Seed Oil</h4>
+<p class="text-xs text-slate-500 truncate">Premium Cold Pressed</p>
+</div>
+<div class="text-right">
+<p class="text-sm font-bold text-slate-900 dark:text-white">SAR 85</p>
+<p class="text-xs text-green-600 font-medium">124 sold</p>
+</div>
+</div>
+<!-- Product 2 -->
+<div class="flex items-center gap-4 group cursor-pointer">
+<div class="w-12 h-12 rounded-lg bg-neutral-light dark:bg-neutral-dark overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="Dried organic chamomile flowers tea" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCK_wfazHYrLGhy_jd_EREBBdn2M1NSC7PDhpwpl_vw4duW7TcYWOWXyZRNpH4IKLALfs4SQKX3-YHMS3wnh4u9ikE5HSoP7NbOTXN8uhkCgkRcrnS9NWLDlJCV-X35irVAJO3Y-oTSq04-5xlRuJoZKa2gIYVdqhVP6OSpjN6O2FNX0ih5TZT56_bHtQvMMzgDCrm6hbkEp1zNADeuURNz9pbYgGnftp62Muc-dsngbTiKj2pyWTutZebpIuiTISY1bkdYHqQ4MyM"/>
+</div>
+<div class="flex-1 min-w-0">
+<h4 class="text-sm font-semibold text-slate-900 dark:text-white truncate">Organic Chamomile</h4>
+<p class="text-xs text-slate-500 truncate">Loose Leaf Tea</p>
+</div>
+<div class="text-right">
+<p class="text-sm font-bold text-slate-900 dark:text-white">SAR 45</p>
+<p class="text-xs text-green-600 font-medium">98 sold</p>
+</div>
+</div>
+<!-- Product 3 -->
+<div class="flex items-center gap-4 group cursor-pointer">
+<div class="w-12 h-12 rounded-lg bg-neutral-light dark:bg-neutral-dark overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="Saffron spice threads in glass jar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCkw0MbLnwMv4l4aU_3JhGEKHhs4wPpSXJct1ENajlfUWdCpMw0x--6PbwGRLKxFgd8o7_X-ItXoSJ9rRqsfJJSUkzDbnPq7XG8L0MxVQR-ijcvaxntF81jhUHSet5ALoRNo-jfvLzmHoEaIZmD8-Vpk2S61z_P9mtkW0oTNdeg3ljHKYsUZh-KlwNsn6ymL4zoDSu2PYGkNRp0dnlOGt9JEORT6Ut4G3VmXJCEzuIKNYFkV3cKhuwY32pbm5hRsaDtm_u-hcoS11s"/>
+</div>
+<div class="flex-1 min-w-0">
+<h4 class="text-sm font-semibold text-slate-900 dark:text-white truncate">Royal Saffron</h4>
+<p class="text-xs text-slate-500 truncate">Grade A Super Negin</p>
+</div>
+<div class="text-right">
+<p class="text-sm font-bold text-slate-900 dark:text-white">SAR 220</p>
+<p class="text-xs text-green-600 font-medium">76 sold</p>
+</div>
+</div>
+<!-- Product 4 -->
+<div class="flex items-center gap-4 group cursor-pointer">
+<div class="w-12 h-12 rounded-lg bg-neutral-light dark:bg-neutral-dark overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="Organic honey jar with dipper" src="https://lh3.googleusercontent.com/aida-public/AB6AXuACb7B6gnXnNHOkfE3OyTBwN4_3d60DZxMg1a0m5CTaTj7BRRwXqyVjHTZSLSc73_WR31YG4kAuAsnCj9C1ufW-DK2_TYu3fnddfZhr4WepIKdKbl7M-4_IUnTus6yMtcvzSKPNkDs-XvZle9Iu8kBYQldRiQEg8iRYS-ARA1sT6_-SAD6qBalNv5YWHAa6EJK9zQY5OP3Jni21rIXTbyjDKCL1DKjtpQYWKK_mw2FNosSIRtaD-rhr-oFBdJhrvCV0UK9jaR0xgy0"/>
+</div>
+<div class="flex-1 min-w-0">
+<h4 class="text-sm font-semibold text-slate-900 dark:text-white truncate">Sidr Honey</h4>
+<p class="text-xs text-slate-500 truncate">Raw &amp; Unprocessed</p>
+</div>
+<div class="text-right">
+<p class="text-sm font-bold text-slate-900 dark:text-white">SAR 350</p>
+<p class="text-xs text-green-600 font-medium">65 sold</p>
+</div>
+</div>
+</div>
+<button class="w-full mt-6 py-2 text-sm text-primary font-medium hover:bg-primary/5 rounded-lg transition-colors border border-primary/20">View All Products</button>
+</div>
+</div>
+<!-- Recent Orders Table -->
+<div class="bg-white dark:bg-[#1a2e1a] rounded-xl border border-slate-100 dark:border-slate-800 shadow-sm overflow-hidden">
+<div class="p-6 border-b border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<h3 class="font-bold text-lg text-slate-900 dark:text-white">Recent Orders</h3>
+<div class="flex gap-2">
+<button class="px-3 py-1.5 text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white bg-slate-50 dark:bg-slate-800 rounded-lg border border-slate-200 dark:border-slate-700">Filter</button>
+<button class="px-3 py-1.5 text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white bg-slate-50 dark:bg-slate-800 rounded-lg border border-slate-200 dark:border-slate-700">Export</button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-slate-50/50 dark:bg-slate-800/50 border-b border-slate-100 dark:border-slate-800">
+<th class="py-4 px-6 text-xs font-semibold text-slate-500 uppercase tracking-wider">Order ID</th>
+<th class="py-4 px-6 text-xs font-semibold text-slate-500 uppercase tracking-wider">Customer</th>
+<th class="py-4 px-6 text-xs font-semibold text-slate-500 uppercase tracking-wider">Product</th>
+<th class="py-4 px-6 text-xs font-semibold text-slate-500 uppercase tracking-wider">Date</th>
+<th class="py-4 px-6 text-xs font-semibold text-slate-500 uppercase tracking-wider">Total</th>
+<th class="py-4 px-6 text-xs font-semibold text-slate-500 uppercase tracking-wider">Status</th>
+<th class="py-4 px-6 text-xs font-semibold text-slate-500 uppercase tracking-wider text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="py-4 px-6 text-sm font-medium text-primary">#ORD-5324</td>
+<td class="py-4 px-6">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-slate-200 dark:bg-slate-700 flex items-center justify-center text-xs font-bold text-slate-600 dark:text-slate-300">FA</div>
+<div>
+<p class="text-sm font-medium text-slate-900 dark:text-white">Fahad Al-Qahtani</p>
+<p class="text-xs text-slate-500">Riyadh, SA</p>
+</div>
+</div>
+</td>
+<td class="py-4 px-6 text-sm text-slate-600 dark:text-slate-300">Black Seed Oil (x2)</td>
+<td class="py-4 px-6 text-sm text-slate-500">Oct 24, 2023</td>
+<td class="py-4 px-6 text-sm font-medium text-slate-900 dark:text-white">SAR 170.00</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400">
+                                            Completed
+                                        </span>
+</td>
+<td class="py-4 px-6 text-right">
+<button class="text-slate-400 hover:text-primary transition-colors"><span class="material-icons text-[20px]">more_vert</span></button>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="py-4 px-6 text-sm font-medium text-primary">#ORD-5323</td>
+<td class="py-4 px-6">
+<div class="flex items-center gap-3">
+<img class="w-8 h-8 rounded-full object-cover" data-alt="Female customer avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCR_v6jJ_RHdijr2y7PZC9dywYNth7iS9GUVaAHYDBSShZrbniWCtfsINqN8rd7TAXY5FTzGYCn6PMVJv4sslRXcpecAIUY7aEm4LjFNzRdRBlENF5obQiVBIw_B5_eKzOSqcwmaEJ0a8_KWrM83Kz3YZCS7JIy_jAPo1OUCLW3pbRpeT-wBkmxyi9a_FCxoXw_4LtqhHQRcObxQxZiCWlsxY38dWkhDVNc0M47Y9u9foMhmdvDmZzTfSy_f-f6bc2dSQ7AxZUevEw"/>
+<div>
+<p class="text-sm font-medium text-slate-900 dark:text-white">Sara Ahmed</p>
+<p class="text-xs text-slate-500">Jeddah, SA</p>
+</div>
+</div>
+</td>
+<td class="py-4 px-6 text-sm text-slate-600 dark:text-slate-300">Sidr Honey, Chamomile</td>
+<td class="py-4 px-6 text-sm text-slate-500">Oct 24, 2023</td>
+<td class="py-4 px-6 text-sm font-medium text-slate-900 dark:text-white">SAR 395.00</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-400">
+                                            Processing
+                                        </span>
+</td>
+<td class="py-4 px-6 text-right">
+<button class="text-slate-400 hover:text-primary transition-colors"><span class="material-icons text-[20px]">more_vert</span></button>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="py-4 px-6 text-sm font-medium text-primary">#ORD-5322</td>
+<td class="py-4 px-6">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-slate-200 dark:bg-slate-700 flex items-center justify-center text-xs font-bold text-slate-600 dark:text-slate-300">MO</div>
+<div>
+<p class="text-sm font-medium text-slate-900 dark:text-white">Mohammed Omar</p>
+<p class="text-xs text-slate-500">Dammam, SA</p>
+</div>
+</div>
+</td>
+<td class="py-4 px-6 text-sm text-slate-600 dark:text-slate-300">Royal Saffron Gift Box</td>
+<td class="py-4 px-6 text-sm text-slate-500">Oct 23, 2023</td>
+<td class="py-4 px-6 text-sm font-medium text-slate-900 dark:text-white">SAR 550.00</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-400">
+                                            Shipped
+                                        </span>
+</td>
+<td class="py-4 px-6 text-right">
+<button class="text-slate-400 hover:text-primary transition-colors"><span class="material-icons text-[20px]">more_vert</span></button>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="py-4 px-6 text-sm font-medium text-primary">#ORD-5321</td>
+<td class="py-4 px-6">
+<div class="flex items-center gap-3">
+<img class="w-8 h-8 rounded-full object-cover" data-alt="Male customer avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCOSxwtAQY0GaRFbFQAO7izcDOK-W9ljdIhTET-ePHgG3QymJTXlTBvtxikme8bSd--ysKScQj1IIIHxkm8_pM8AwzHojLkWFSpe_vuIDB-wguTV5He90LBfqcZiAAFm9e15R8GXB7POl_UUnYBLLjA6d9e9qX7mNbhqdp-y4mjwfpp-fjCvaY1wCiD3LQHgR8Obmo7iu9uiu5hinAxgUbkojdf6FxXSElzlV3jBZn_9-wMkWhhAKdOD5GRzswteBDpw8J6_Soq8bA"/>
+<div>
+<p class="text-sm font-medium text-slate-900 dark:text-white">Youssef Kamal</p>
+<p class="text-xs text-slate-500">Medina, SA</p>
+</div>
+</div>
+</td>
+<td class="py-4 px-6 text-sm text-slate-600 dark:text-slate-300">Organic Lavender Oil</td>
+<td class="py-4 px-6 text-sm text-slate-500">Oct 23, 2023</td>
+<td class="py-4 px-6 text-sm font-medium text-slate-900 dark:text-white">SAR 120.00</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-400">
+                                            Cancelled
+                                        </span>
+</td>
+<td class="py-4 px-6 text-right">
+<button class="text-slate-400 hover:text-primary transition-colors"><span class="material-icons text-[20px]">more_vert</span></button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>
